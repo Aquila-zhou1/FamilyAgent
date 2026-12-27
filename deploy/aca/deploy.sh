@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys the app to the existing Container App as three containers in one replica.
+# Deploys the app to the existing Container App as one container running all three processes.
 # Run in Azure Cloud Shell. The model key is typed at a hidden prompt and never stored in the repo.
 set -euo pipefail
 RG=${RG:-Chess-demo}
@@ -35,6 +35,14 @@ web = container("web", "familyagent", [
     plain("RATE_LIMIT_PER_MINUTE", "5"), plain("RATE_LIMIT_PER_DAY", "200"),
     plain("MCP_CALL_TIMEOUT_SECONDS", "15")])
 
+# Express environments allow only one container, so all three processes share it.
+# If any of them exits, the container exits and gets restarted.
+web["command"] = ["bash", "-c",
+    "python -m familyagent.mcp_servers.openings_server & "
+    "python -m familyagent.mcp_servers.lichess_server & "
+    "python -m familyagent & wait -n; exit 1"]
+web["resources"] = {"cpu": 0.5, "memory": "1Gi"}
+
 print(json.dumps({
     "location": e["LOCATION"],
     "properties": {
@@ -44,9 +52,7 @@ print(json.dumps({
             "ingress": {"external": True, "targetPort": 8000, "transport": "auto"},
             "secrets": [{"name": "api-key", "value": e["KEY"]}]},
         "template": {
-            "containers": [web,
-                container("mcp-openings", "familyagent.mcp_servers.openings_server"),
-                container("mcp-lichess", "familyagent.mcp_servers.lichess_server")],
+            "containers": [web],
             "scale": {"minReplicas": 0, "maxReplicas": 1}}}}))
 PY
 

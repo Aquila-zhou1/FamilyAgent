@@ -4,7 +4,7 @@
 
 ## Summary
 
-I deployed a tool-calling chess AI assistant to Azure's managed Kubernetes (AKS). It is public at [chess-f82dc030.westus.cloudapp.azure.com](https://chess-f82dc030.westus.cloudapp.azure.com) (unreachable while the cluster is stopped), and all six experiments passed.
+I deployed a tool-calling chess AI assistant to Azure's managed Kubernetes (AKS), and all six experiments passed. To save money, the live demo moved to Azure Container Apps afterwards: [open the live demo](https://chess-demo.mangopebble-f033a91c.westus.azurecontainerapps.io) (the first load after idle time takes a moment).
 
 The main lesson: in Kubernetes you only declare the state you want, for example "this service has 1 replica". The cluster keeps pulling the actual state back to the declared one. Self-healing, scaling and rollback all come from that single mechanism.
 

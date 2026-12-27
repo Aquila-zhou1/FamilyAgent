@@ -4,7 +4,7 @@
 
 ## 一页看懂
 
-我把一个会调用工具的国际象棋 AI 助手部署到了 Azure 的托管 Kubernetes（AKS），公网地址是 [chess-f82dc030.westus.cloudapp.azure.com](https://chess-f82dc030.westus.cloudapp.azure.com)（集群停机时无法访问），六个实验全部跑通。
+我把一个会调用工具的国际象棋 AI 助手部署到了 Azure 的托管 Kubernetes（AKS），六个实验全部跑通。实验结束后，为了省钱，在线演示迁到了 Azure Container Apps：[打开在线演示](https://chess-demo.mangopebble-f033a91c.westus.azurecontainerapps.io)（闲置后首次打开需要等一会）。
 
 最大的收获：在 Kubernetes 里你只声明“想要什么状态”，例如“这个服务要有 1 个副本”。集群不停地把实际状态拉回到声明的状态，自愈、扩容和回滚都来自这一个机制。
 
