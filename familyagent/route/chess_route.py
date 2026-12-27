@@ -2,11 +2,12 @@
 
 from pathlib import Path
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from familyagent.agent.chess_agent import ask, stream_answer
+from familyagent.ratelimit import limit_model_calls
 
 router = APIRouter(prefix="/agent/chess", tags=["chess"])
 
@@ -39,7 +40,11 @@ def chess_page() -> FileResponse:
     return FileResponse(CHAT_PAGE, media_type="text/html; charset=utf-8")
 
 
-@router.post("/stream", summary="Ask a question, streamed as plain text")
+@router.post(
+    "/stream",
+    summary="Ask a question, streamed as plain text",
+    dependencies=[Depends(limit_model_calls)],
+)
 async def chess_stream(data: Question) -> StreamingResponse:
     return StreamingResponse(
         stream_answer(data.question, data.lang),
@@ -47,6 +52,10 @@ async def chess_stream(data: Question) -> StreamingResponse:
     )
 
 
-@router.post("/ask", summary="Ask a question; returns the answer and the tool calls made")
+@router.post(
+    "/ask",
+    summary="Ask a question; returns the answer and the tool calls made",
+    dependencies=[Depends(limit_model_calls)],
+)
 async def chess_ask(data: Question) -> Answer:
     return Answer(**await ask(data.question, data.lang))

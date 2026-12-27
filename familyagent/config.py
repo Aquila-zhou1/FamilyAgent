@@ -23,6 +23,9 @@ class Config(BaseSettings):
     FASTAPI_HOST: str = "0.0.0.0"
     FASTAPI_PORT: int = 8000
     FASTAPI_RELOAD: bool = False
+    # 0 = no limit. Set on public deployments to protect the model quota.
+    RATE_LIMIT_PER_MINUTE: int = 0
+    RATE_LIMIT_PER_DAY: int = 0
 
     # Where the web app finds the MCP servers
     MCP_OPENINGS_URL: str = "http://127.0.0.1:8001/mcp"

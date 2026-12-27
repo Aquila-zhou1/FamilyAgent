@@ -34,6 +34,14 @@ Design choices that matter:
 - **The model never converts chess notation.** The solution is converted to SAN by `python-chess`; the prompt forbids renaming moves or naming an opening from memory.
 - **Evaluation is reproducible.** The Lichess server has a `replay` mode (recorded responses) and, when `EVAL_FAULTS=true`, a switch that injects timeouts, HTTP 429/500 and malformed responses.
 
+## Kubernetes on Azure (AKS)
+
+![AKS deployment architecture](docs/k8s/images/architecture.svg)
+
+The app also runs on Azure Kubernetes Service (one ARM64 node, image in Azure Container Registry). Caddy is the only public entry point and handles HTTPS; the web app and the two MCP servers are separate Deployments reachable only inside the cluster. On this cluster I tested self-healing, scaling, rollback, fault isolation, autoscaling and rate limiting.
+
+**Read the full write-up, with a diagram and real output for each experiment: [Kubernetes experiments on Azure AKS](docs/k8s/K8S_REPORT.md).** Deployment scripts: [deploy/aks/](deploy/aks/).
+
 ## Results
 
 Full tables, definitions and caveats: [EVAL_REPORT.md](EVAL_REPORT.md). 100 end-to-end cases: 50 retrieval (40 answerable, 10 questions about openings that do not exist), 30 tool-use, 20 injected service failures.

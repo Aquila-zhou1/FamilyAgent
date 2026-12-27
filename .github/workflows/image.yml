@@ -1,0 +1,27 @@
+# Builds the linux/amd64 image used by Azure Container Apps and pushes it to GitHub Container Registry.
+name: image
+on:
+  push:
+    branches: [main]
+    paths: ["familyagent/**", "deploy/Dockerfile", "pyproject.toml", "uv.lock", ".github/workflows/image.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/aquila-zhou1/familyagent:v1

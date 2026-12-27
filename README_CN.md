@@ -34,6 +34,14 @@
 - **模型不转换棋谱记法。** 解法由 `python-chess` 转成 SAN；提示词禁止改写着法，也禁止凭记忆报开局名。
 - **评测可复现。** Lichess 服务有 `replay` 模式（录制的响应），并且在 `EVAL_FAULTS=true` 时提供开关，可注入超时、HTTP 429/500 和格式错误的响应。
 
+## Azure 上的 Kubernetes（AKS）
+
+![AKS 部署架构](docs/k8s/images/architecture_cn.svg)
+
+项目也部署在 Azure Kubernetes Service 上（单个 ARM64 节点，镜像存放在 Azure Container Registry）。只有 Caddy 对公网开放并负责 HTTPS；web 应用和两个 MCP 服务是独立的 Deployment，只在集群内部访问。我在这个集群上做了自愈、扩副本、回滚、故障隔离、自动扩容和限流六个实验。
+
+**完整报告（每个实验都有示意图和实际输出）：[在 Azure AKS 上做 Kubernetes 实验](docs/k8s/K8S_REPORT_CN.md)。** 部署脚本见 [deploy/aks/](deploy/aks/)。
+
 ## 效果
 
 完整表格、指标定义和注意事项见 [EVAL_REPORT.md](EVAL_REPORT.md)。端到端 100 条用例：检索 50 条（40 条可回答，10 条是不存在的开局）、工具调用 30 条、注入服务故障 20 条。
