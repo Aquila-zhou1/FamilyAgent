@@ -38,7 +38,7 @@
 
 ![AKS 部署架构](docs/k8s/images/architecture_cn.svg)
 
-项目也部署在 Azure Kubernetes Service 上（单个 ARM64 节点，镜像存放在 Azure Container Registry）。只有 Caddy 对公网开放并负责 HTTPS；web 应用和两个 MCP 服务是独立的 Deployment，只在集群内部访问。我在这个集群上做了自愈、扩副本、回滚、故障隔离、自动扩容和限流六个实验。
+我把项目部署到过 Azure Kubernetes Service 上（单个 ARM64 节点，镜像存放在 Azure Container Registry）；为了省钱，[在线演示](https://chess-demo.mangopebble-f033a91c.westus.azurecontainerapps.io)现在运行在 Azure Container Apps 上。只有 Caddy 对公网开放并负责 HTTPS；web 应用和两个 MCP 服务是独立的 Deployment，只在集群内部访问。我在这个集群上做了自愈、扩副本、回滚、故障隔离、自动扩容和限流六个实验。
 
 **完整报告（每个实验都有示意图和实际输出）：[在 Azure AKS 上做 Kubernetes 实验](docs/k8s/K8S_REPORT_CN.md)。** 部署脚本见 [deploy/aks/](deploy/aks/)。
 

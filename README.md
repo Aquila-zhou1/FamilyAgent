@@ -38,7 +38,7 @@ Design choices that matter:
 
 ![AKS deployment architecture](docs/k8s/images/architecture.svg)
 
-The app also runs on Azure Kubernetes Service (one ARM64 node, image in Azure Container Registry). Caddy is the only public entry point and handles HTTPS; the web app and the two MCP servers are separate Deployments reachable only inside the cluster. On this cluster I tested self-healing, scaling, rollback, fault isolation, autoscaling and rate limiting.
+I deployed the app to Azure Kubernetes Service (one ARM64 node, image in Azure Container Registry); the [live demo](https://chess-demo.mangopebble-f033a91c.westus.azurecontainerapps.io) now runs on Azure Container Apps to save cost. Caddy is the only public entry point and handles HTTPS; the web app and the two MCP servers are separate Deployments reachable only inside the cluster. On this cluster I tested self-healing, scaling, rollback, fault isolation, autoscaling and rate limiting.
 
 **Read the full write-up, with a diagram and real output for each experiment: [Kubernetes experiments on Azure AKS](docs/k8s/K8S_REPORT.md).** Deployment scripts: [deploy/aks/](deploy/aks/).
 
